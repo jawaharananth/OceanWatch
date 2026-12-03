@@ -2,7 +2,7 @@
 
 **An uncertainty-aware model of the North Indian Ocean that forecasts marine heatwaves, blooms, fishing-zone fronts and sudden cyclone intensification, each with a calibrated probability, and abstains when it is out of its depth.**
 
-Status (Dec 2026): all four phases built; full runs in progress on Kaggle. A first Phase 1 run was discarded after a data-loading bug was found (a failed download silently reused the previous year); the loader now fills every missing day from NOAA NCEI and fails loudly instead.
+Status (Dec 2026): Phases 1, 3 and 4 done on real data; Phase 2 (colour) running. A first Phase 1 run was discarded after a data-loading bug was found (a failed download silently reused the previous year); the loader now fills every missing day from NOAA NCEI and fails loudly instead.
 
 ## Architecture
 
@@ -38,7 +38,7 @@ Status (Dec 2026): all four phases built; full runs in progress on Kaggle. A fir
 
 | Phase | Name | Delivers | Status |
 |---|---|---|---|
-| 1 | **Heat** | 44 years of OISST over the Arabian Sea and Bay of Bengal; Hobday heatwave climatology and trends; 1 to 4 week forecasts (climatology, persistence, damped persistence, U-Net deep ensemble); probabilistic skill; conformal intervals checked ON heatwave pixels | built, re-running |
+| 1 | **Heat** | 45 years of OISST: heatwave days 13.7/yr (1982 to 1991) to 97.6/yr (2015 to 2024), record 205 days in 2024; U-Net ensemble beats all baselines at 1 to 4 weeks; 90% intervals cover only 75 to 85% of heatwave pixels | done |
 | 2 | **Colour** | chlorophyll L3 with real cloud gaps; clouds-as-masks reconstruction (H2) and shared SST+colour forecast (H1) | built, running |
 | 3 | **Storms** | RI forecasts from 238 storms (1982 to 2025): best AUROC 0.84 with atmosphere features; SST proxies did NOT help (H5 not supported without subsurface heat); 90% intervals cover only 42% of RI cases | done |
 | 4 | **Products** | fishing-zone advisories with Learn-then-Test abstention: wrong rate 32% to 19.9%, 56% of wrong advisories removed, 85% of right kept; guarantee breaks in the monsoon (23%); bulletin spoken in Tamil by SeaVoice | done |
