@@ -52,7 +52,8 @@ def fetch(q, f):
 T, SST8, LC, OBS = [], [], [], []
 for y in range(Y0, Y1 + 1):
     b = f"{y}-12-31T00:00:00Z" if y < 2022 else "last"
-    c = fetch(CHLQ.format(a=f"{y}-01-01T00:00:00Z", b=b), f"{TMP}/chl{y}.nc")["chlorophyll"]
+    a0 = "2003-01-05T00:00:00Z" if y == 2003 else f"{y}-01-01T00:00:00Z"     # first MODIS 8-day composite
+    c = fetch(CHLQ.format(a=a0, b=b), f"{TMP}/chl{y}.nc")["chlorophyll"]
     if "altitude" in c.dims: c = c.isel(altitude=0)
     c = c.sortby("latitude")
     halves = []
