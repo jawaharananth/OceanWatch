@@ -1,0 +1,13 @@
+{
+  "id": "jawaharananth/oceanwatch-phase2-colour",
+  "title": "oceanwatch-phase2-colour",
+  "code_file": "colour.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
