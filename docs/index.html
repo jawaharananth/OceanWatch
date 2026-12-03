@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OceanWatch</title><meta name="description" content="An uncertainty-aware model of the North Indian Ocean that forecasts marine heatwaves, fishing-zone fronts and sudden cyclone intensification, and abstains when it is out of its depth.">
+<meta property="og:title" content="OceanWatch"><meta property="og:description" content="An uncertainty-aware model of the North Indian Ocean that forecasts marine heatwaves, fishing-zone fronts and sudden cyclone intensification, and abstains when it is out of its depth.">
+<style>
+:root{--bg:#f6f7f9;--fg:#141922;--muted:#596273;--card:#ffffff;--line:#e2e6ec;--accent:#0a6c94;--accent-fg:#ffffff;
+--green:#1f8a4c;--yellow:#a87b00;--orange:#c25a00;--red:#c0262d;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--fg:#e7ebf1;--muted:#9aa4b2;--card:#161b23;
+--line:#262d38;--accent:#4fb3dc;--accent-fg:#06121a;--green:#4cc282;--yellow:#e0b43a;--orange:#f08a3c;--red:#f0656b;--code:#1d232d}}
+:root[data-theme="dark"]{--bg:#0e1116;--fg:#e7ebf1;--muted:#9aa4b2;--card:#161b23;--line:#262d38;--accent:#4fb3dc;--accent-fg:#06121a;
+--green:#4cc282;--yellow:#e0b43a;--orange:#f08a3c;--red:#f0656b;--code:#1d232d}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+nav{border-bottom:1px solid var(--line);background:var(--card)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}nav a.on{color:var(--fg);font-weight:600}nav .sp{flex:1}
+header{padding:56px 0 32px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.02em}
+.lede{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:720px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;background:var(--card);cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:720px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat .n{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.stat .l{color:var(--muted);font-size:14px;margin-top:6px}
+.step .k{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.step p,.card p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:13px}tr:last-child td{border-bottom:0}td.b{font-weight:700}
+figure{margin:0}figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.figs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--card);border-radius:0 10px 10px 0;color:var(--fg)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px}
+.mono{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;word-break:break-all}
+ul.clean{padding-left:20px;margin:0}ul.clean li{margin:6px 0}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;text-transform:uppercase;letter-spacing:.05em}
+.lv-green{background:var(--green)}.lv-yellow{background:var(--yellow)}.lv-orange{background:var(--orange)}.lv-red{background:var(--red)}
+.ta{font-size:18px;line-height:1.75}
+audio{width:100%;margin-top:8px}
+</style></head><body>
+<nav><div class="wrap"><a href="https://jawaharananth.github.io/orbit-to-leaf/">Orbit to Leaf</a><a href="https://jawaharananth.github.io/Seavoice/">SeaVoice</a><a href="https://jawaharananth.github.io/OceanWatch/" class=on>OceanWatch</a><span class="sp"></span><a href="https://github.com/jawaharananth/OceanWatch">Code on GitHub</a></div></nav>
+
+<header><div class="wrap"><div class="eyebrow">Trustworthy AI for the ocean</div><h1>OceanWatch</h1>
+<p class="lede">Forecasts for the Arabian Sea and the Bay of Bengal (marine heatwaves, fishing zones and sudden cyclone strengthening), each with a calibrated probability. It also checks whether its uncertainty holds up on the extreme events that matter.</p>
+<div class="btns"><a class="btn pri" href="bulletin.html">Open the forecast bulletin</a><a class="btn" href="#results">See results</a><a class="btn" href="https://github.com/jawaharananth/OceanWatch">View code</a></div></div></header>
+
+<section><div class="wrap"><h2>Headline results</h2><p class="sub">All from real data: NOAA OISST (1982–2026), IBTrACS cyclone tracks (238 storms), ERA5 weather.</p>
+<div class="grid"><div class="card stat"><div class="n">7×</div><div class="l">more marine-heatwave days: 13.7 per year in 1982–91, 97.6 per year in 2015–24</div></div><div class="card stat"><div class="n">205 days</div><div class="l">of heatwave in 2024, the record year</div></div><div class="card stat"><div class="n">0.84</div><div class="l">AUROC for forecasting rapid cyclone intensification</div></div><div class="card stat"><div class="n">56%</div><div class="l">of wrong fishing-zone advisories removed by abstaining, keeping 85% of the right ones</div></div></div>
+</div></section>
+
+<section id="results"><div class="wrap"><h2>Phase 1 · Heat</h2>
+<p class="sub">Marine heatwaves (Hobday definition) over 45 years, and 1–4 week forecasts tested on 2020–2025.</p>
+<div class="figs"><figure><img src="assets/mhw_climatology.png" alt="Heatwave days per year, 1982–2025" loading="lazy"><figcaption>Heatwave days per year, 1982–2025</figcaption></figure><figure><img src="assets/skill.png" alt="Forecast skill by lead time" loading="lazy"><figcaption>Forecast skill by lead time</figcaption></figure><figure><img src="assets/case_map.png" alt="Example forecast map" loading="lazy"><figcaption>Example forecast map</figcaption></figure></div>
+<div style="margin-top:18px"><div class="tbl"><table><thead><tr><th>Lead</th><th>Climatology</th><th>Persistence</th><th>Damped persistence</th><th>U-Net ensemble</th></tr></thead><tbody><tr><td>1 week</td><td>0.474</td><td>0.212</td><td>0.219</td><td class=b>0.187</td></tr><tr><td>2 weeks</td><td>0.476</td><td>0.275</td><td>0.306</td><td class=b>0.243</td></tr><tr><td>3 weeks</td><td>0.477</td><td>0.309</td><td>0.341</td><td class=b>0.266</td></tr><tr><td>4 weeks</td><td>0.478</td><td>0.330</td><td>0.359</td><td class=b>0.280</td></tr></tbody></table></div></div>
+<p class="sub" style="margin-top:8px">Forecast error (CRPS, lower is better). The ensemble wins at every lead time.</p>
+</div></section>
+
+<section><div class="wrap"><h2>Phase 3 · Storms and Phase 4 · Products</h2>
+<div class="figs"><figure><img src="assets/case_studies.png" alt="Rapid-intensification forecasts for past Bay of Bengal and Arabian Sea cyclones" loading="lazy"><figcaption>Rapid-intensification forecasts for past Bay of Bengal and Arabian Sea cyclones</figcaption></figure><figure><img src="assets/bulletin_map.png" alt="Probability bulletin with fishing-zone advisories" loading="lazy"><figcaption>Probability bulletin with fishing-zone advisories</figcaption></figure><figure><img src="assets/risk_coverage.png" alt="Abstention: fewer advisories, far fewer wrong ones" loading="lazy"><figcaption>Abstention: fewer advisories, far fewer wrong ones</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap"><h2>Where the guarantee breaks</h2>
+<p class="sub">Each forecast comes with a statistical promise. On average the promise nearly holds; on the extreme cases it does not.</p>
+<div class="tbl"><table><thead><tr><th>Case</th><th>Promise</th><th>On average</th><th>On the extreme cases</th></tr></thead><tbody><tr><td>Heatwave forecast, 1 week ahead</td><td>90% coverage</td><td>90.8%</td><td class=b>85.0% on heatwave pixels</td></tr><tr><td>Heatwave forecast, 4 weeks ahead</td><td>90% coverage</td><td>88.3%</td><td class=b>75.5% on heatwave pixels</td></tr><tr><td>Cyclone 24 h intensity change</td><td>90% coverage</td><td>86.2%</td><td class=b>42.5% on rapid-intensification cases</td></tr><tr><td>Fishing-zone advisories</td><td>at most 20% wrong</td><td>19.9% wrong</td><td class=b>23% wrong in the monsoon</td></tr></tbody></table></div>
+<p class="note" style="margin-top:18px">The same pattern appears in all my projects: guarantees hold on average and break on the rare events people care about. OceanWatch measures this from the start instead of hiding it.</p>
+<p class="sub" style="margin-top:16px">Phase 2 (ocean colour with real cloud gaps) is still running. Bulletins are research outputs, not official forecasts; use IMD and INCOIS for real decisions.</p>
+</div></section>
+
+<footer><div class="wrap">A. Jawahar · B.Tech CSE (AI and ML), Sri Ramachandra Faculty of Engineering and Technology, Chennai.<br>Code, data sources and full results: <a href="https://github.com/jawaharananth/OceanWatch">github.com/jawaharananth/OceanWatch</a></div></footer>
+</body></html>
