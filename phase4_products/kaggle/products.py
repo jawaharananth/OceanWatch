@@ -285,6 +285,7 @@ for z in range(1, nlab + 1):
     name, (pla, plo) = min(CENTRES.items(), key=lambda kv: hav(kv[1][0], kv[1][1], cla, clo))
     d = float(hav(pla, plo, cla, clo)); dirn = bearing(pla, plo, cla, clo); pr = float(np.nanmean(pmap[ys_, xs_]))
     dep = float(np.nanmedian(DEPTH[ys_, xs_]))
+    if d > 250: continue        # bulletin is for boats from these landing centres; the codec carries up to 254 km
     zones.append(dict(cells=int(len(ys_)), lat=round(cla, 2), lon=round(clo, 2), bbox=[float(LAT[ys_].min()), float(LON[xs_].min()),
                  float(LAT[ys_].max()), float(LON[xs_].max())], landing_centre=name, distance_km=round(d), direction_from_centre=dirn, depth_m=int(round(dep, -1)),
                  reliability=round(pr, 2)))

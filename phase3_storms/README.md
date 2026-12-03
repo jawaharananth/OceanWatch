@@ -10,7 +10,7 @@ Cyclones such as Ockhi (2017), Amphan (2020) and Tauktae (2021) strengthened by 
 |---|---|
 | IBTrACS v04, North Indian basin | 6-hourly best tracks, JTWC 1-minute winds, 1982 to 2025 |
 | NOAA OISST v2.1 (0.5 deg) | SST at and ahead of the storm, Hobday climatology and heatwave threshold (1982 to 2011) |
-| NCEP/NCAR Reanalysis 1 (6-hourly) | 200 to 850 hPa wind shear, 700 hPa humidity, upper-level wind |
+| NCEP/NCAR Reanalysis 1 (daily means) | 200 to 850 hPa wind shear, 700 hPa humidity, upper-level wind |
 
 **Target:** RI = intensity rise of at least 30 kt in the next 24 h, with the storm over water at both times (SHIPS-RII convention). Storms at 25 kt or more.
 

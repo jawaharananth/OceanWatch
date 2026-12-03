@@ -2,7 +2,7 @@
 
 Data   IBTrACS v04 North Indian basin best tracks (JTWC 1-min winds, USA_WIND), 6-hourly, 1982-2025.
        NOAA OISST v2.1 daily SST (0.5 deg, 5S-25N, 45-100E), Hobday climatology 1982-2011.
-       NCEP/NCAR Reanalysis 1, 6-hourly u, v (850 and 200 hPa) and relative humidity (700 hPa).
+       NCEP/NCAR Reanalysis 1, daily-mean u, v (850 and 200 hPa) and relative humidity (700 hPa).
 Target RI = intensity rise >= 30 kt in the next 24 h, over water at t and t+24 h (SHIPS-RII convention).
 Features (all known at forecast time; position at t+24 h is the best-track position, the usual
        "perfect track" assumption of SHIPS developmental data):
@@ -185,45 +185,42 @@ S["mpi"] = 28.2 + 55.8 * np.exp(0.1813 * (S.sst_ahead - 30.0))   # DeMaria & Kap
 S["pot"] = S.mpi - S.V
 log("ocean features done; coverage", float(S.sst_ahead.notna().mean()))
 
-# ---------------- 3. atmosphere (NCEP/NCAR R1, 6-hourly) ----------------
-NC = "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis/pressure/{v}.{y}.nc"
-
-
-try:                                   # pure-Python OPeNDAP client: Kaggle's netCDF-C build cannot open remote URLs
+# ---------------- 3. atmosphere (NCEP/NCAR R1 daily means) ----------------
+# Kaggle's netCDF build cannot open OPeNDAP URLs, so use the pure-Python pydap client directly.
+# NOAA PSL rate-limits (HTTP 429) and cuts long responses: daily files, one level per request, paced, with back-off.
+NC = "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis/Dailies/pressure/{v}.{y}.nc"
+try:
     import pydap  # noqa: F401
 except ImportError:
     import subprocess; subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pydap"], check=False)
 
 
 def ncep(v, y, lev):
-    for k in range(6):
-        for eng in ("pydap", "netcdf4"):
-            try:
-                url = NC.format(v=v, y=y)
-                ds = xr.open_dataset(url, engine=eng)
-                a = ds[v].sel(level=lev, lat=slice(40, -10), lon=slice(30, 110)).load()
-                return a
-            except Exception as e:
-                log("ncep retry", eng, v, y, repr(e)[:120])
-        time.sleep(20 * (k + 1))
-    raise RuntimeError(f"ncep {v} {y}")
+    for k in range(10):
+        try:
+            ds = xr.open_dataset(xr.backends.PydapDataStore.open(NC.format(v=v, y=y)))
+            a = ds[v].sel(level=lev, lat=slice(40, -10), lon=slice(30, 110)).load()
+            time.sleep(2); return a
+        except Exception as e:
+            wait = 90 * (k + 1) if "429" in repr(e) else 20 * (k + 1)
+            log("ncep retry", v, y, lev, repr(e)[:100], "wait", wait); time.sleep(min(wait, 600))
+    raise RuntimeError(f"ncep {v} {y} {lev}")
 
 
-jobs = [(v, y, lev) for y in sorted(S.t.dt.year.unique()) for v, lev in (("uwnd", [850, 200]), ("vwnd", [850, 200]), ("rhum", 700))]
-got = [ncep(*j) for j in jobs]                                  # sequential: netCDF/OPeNDAP is not thread-safe
 A = {}
-for (v, y, lev), a in zip(jobs, got): A[(v, y)] = a
+for y in sorted(S.t.dt.year.unique()):
+    for v, lev in (("uwnd", 850), ("uwnd", 200), ("vwnd", 850), ("vwnd", 200), ("rhum", 700)):
+        A[(v, y, lev)] = ncep(v, y, lev)
+    log("ncep", y)
 log("ncep done", len(A))
 
 
 def atm_feats(row_t, lat, lon):
     y = row_t.year; t = np.datetime64(row_t.to_datetime64())
-    u = A[("uwnd", y)].sel(time=t, method="nearest"); v = A[("vwnd", y)].sel(time=t, method="nearest")
-    rh = A[("rhum", y)].sel(time=t, method="nearest")
     sl = dict(lat=slice(lat + 5, lat - 5), lon=slice(lon - 5, lon + 5))
-    uu, vv = u.sel(**sl), v.sel(**sl)
-    du = float((uu.sel(level=200) - uu.sel(level=850)).mean()); dv = float((vv.sel(level=200) - vv.sel(level=850)).mean())
-    return np.hypot(du, dv) * 1.944, float(rh.sel(**sl).mean()), float(uu.sel(level=200).mean()) * 1.944
+    g = lambda v, lev: A[(v, y, lev)].sel(time=t, method="nearest").sel(**sl)
+    du = float((g("uwnd", 200) - g("uwnd", 850)).mean()); dv = float((g("vwnd", 200) - g("vwnd", 850)).mean())
+    return np.hypot(du, dv) * 1.944, float(g("rhum", 700).mean()), float(g("uwnd", 200).mean()) * 1.944
 
 
 F = np.array([atm_feats(t, a, b) for t, a, b in zip(S.t, S.LAT, S.LON)])
