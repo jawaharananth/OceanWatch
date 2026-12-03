@@ -48,7 +48,7 @@ The ensemble beats every baseline at every lead. Its advantage grows with lead t
 | 3 weeks | 88.6% | **76.8%** | 76.3% | 1.48 C |
 | 4 weeks | 88.3% | **75.5%** | 74.9% | 1.55 C |
 
-Overall coverage is close to the 90% target, but on heatwave pixels it falls to 75 to 85%, and further with lead time. Calibrating separately for pixels already in a heatwave does not help: the misses are mostly heatwave **onsets and intensifications**, which the current state does not flag. This is the same failure as SepsisTrace (septic hours), Orbit to Leaf (stressed fields), Phase 3 (rapid intensification, 42%) and Phase 4 (monsoon): **guarantees hold on average and break on the extremes.**
+Overall coverage is close to the 90% target, but on heatwave pixels it falls to 75 to 85%, and further with lead time. Calibrating separately for pixels already in a heatwave does not help. A likely reason (not yet measured) is that the misses come from heatwave **onsets and intensifications**, which the current state cannot flag; splitting coverage by onset vs ongoing is the next check. This is the same failure as SepsisTrace (septic hours), Orbit to Leaf (stressed fields), Phase 3 (rapid intensification, 42%) and Phase 4 (monsoon): **guarantees hold on average and break on the extremes.**
 
 ## Files
 
