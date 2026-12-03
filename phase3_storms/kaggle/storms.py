@@ -189,14 +189,23 @@ log("ocean features done; coverage", float(S.sst_ahead.notna().mean()))
 NC = "https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis/pressure/{v}.{y}.nc"
 
 
+try:                                   # pure-Python OPeNDAP client: Kaggle's netCDF-C build cannot open remote URLs
+    import pydap  # noqa: F401
+except ImportError:
+    import subprocess; subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pydap"], check=False)
+
+
 def ncep(v, y, lev):
     for k in range(6):
-        try:
-            ds = xr.open_dataset(NC.format(v=v, y=y))
-            a = ds[v].sel(level=lev, lat=slice(40, -10), lon=slice(30, 110)).load()
-            return a
-        except Exception as e:
-            log("ncep retry", v, y, repr(e)[:100]); time.sleep(20 * (k + 1))
+        for eng in ("pydap", "netcdf4"):
+            try:
+                url = NC.format(v=v, y=y)
+                ds = xr.open_dataset(url, engine=eng)
+                a = ds[v].sel(level=lev, lat=slice(40, -10), lon=slice(30, 110)).load()
+                return a
+            except Exception as e:
+                log("ncep retry", eng, v, y, repr(e)[:120])
+        time.sleep(20 * (k + 1))
     raise RuntimeError(f"ncep {v} {y}")
 
 
